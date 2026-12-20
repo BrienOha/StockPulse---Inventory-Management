@@ -1,0 +1,27 @@
+# Environment secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+
+# Node dependencies & build output
+node_modules/
+server/node_modules/
+client/node_modules/
+client/dist/
+*.log
+*.tmp
+
+# Local documentation, videos & workspace tooling (keep local only)
+docs/
+genOS/
+.agents/
+.cursor/
+.claude/
+.superpowers/
+.worktrees/
+AGENTS.md
+CLAUDE.md
+
+# OS generated files
+.DS_Store
+Thumbs.db

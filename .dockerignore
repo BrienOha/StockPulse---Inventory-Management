@@ -1,0 +1,24 @@
+# Dependencies & build output
+node_modules
+server/node_modules
+client/node_modules
+client/dist
+
+# Secrets & local env files
+.env
+.env.*
+!.env.example
+
+# VCS, docs, and AI workspace artifacts
+.git
+.gitignore
+.agents
+.cursor
+.superpowers
+.worktrees
+genOS
+docs
+README.md
+AGENTS.md
+CLAUDE.md
+*.log

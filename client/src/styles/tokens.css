@@ -1,0 +1,180 @@
+:root {
+  color-scheme: light;
+
+  /* Flat Editorial Bento Surfaces (from system_explainer.mp4 / make_video.py) */
+  --bg-canvas: #ecedf1;
+  --bg-dot: #d6d8e0;
+  --bg-tile: #ffffff;
+  --bg-soft: #f4f5f8;
+  --bg-header: rgba(236, 237, 241, 0.88);
+  --border-line: #d6d9e1;
+
+  /* Ink & Typography Hierarchy */
+  --ink-primary: #111318;
+  --ink-secondary: #3c3f48;
+  --ink-muted: #70737e;
+
+  /* Flat Editorial Accents + WCAG AA (>= 4.5:1) Solid-Fill Calibrations */
+  --accent-blue: #3461f5;
+  --accent-blue-hover: #2450e0;
+  --accent-coral: #ff5c39;
+  --accent-coral-solid: #d94426;
+  --accent-mint: #12a87a;
+  --accent-mint-solid: #0c825c;
+  --accent-violet: #7048e8;
+  --accent-sun: #ffc43d;
+  --accent-rose: #e83a54;
+  --accent-rose-solid: #d92b46;
+
+  /* Borders & Focus */
+  --border-subtle: rgba(17, 19, 24, 0.08);
+  --border-strong: #c6cad5;
+  --focus-ring: rgba(52, 97, 245, 0.28);
+
+  /* Semantic Status Tokens (Flat Editorial Pills & Banners, WCAG AA >= 4.5:1) */
+  --status-success-solid: var(--accent-mint-solid);
+  --status-success-text: #0c825c;
+  --status-success-bg: #e8f7f1;
+  --status-success-border: #b3e5d2;
+
+  --status-warning-solid: var(--accent-sun);
+  --status-warning-ink: var(--ink-primary);
+  --status-warning-text: #854d0e;
+  --status-warning-bg: #fff7df;
+  --status-warning-border: #f3d27a;
+
+  --status-danger-solid: var(--accent-rose-solid);
+  --status-danger-solid-hover: #bd1f38;
+  --status-danger-text: #b81e36;
+  --status-danger-bg: #fdecef;
+  --status-danger-border: #f4b6c0;
+
+  /* Typography */
+  --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Roboto, sans-serif;
+  --font-mono: 'Consolas', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Crisp Flat Elevation */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-tile: 24px;
+  --radius-panel: 28px;
+  --radius-showcase: 30px;
+  --radius-pill: 999px;
+
+  --shadow-rest: 0 2px 6px rgba(18, 22, 38, 0.045), 0 1px 2px rgba(18, 22, 38, 0.03);
+  --shadow-card: 0 8px 24px rgba(18, 22, 38, 0.06), 0 2px 6px rgba(18, 22, 38, 0.035);
+  --shadow-hover: 0 16px 32px rgba(18, 22, 38, 0.12), 0 4px 10px rgba(18, 22, 38, 0.06);
+  --shadow-modal: 0 26px 60px rgba(18, 22, 38, 0.18), 0 4px 12px rgba(18, 22, 38, 0.08);
+
+  /* Motion-Graphics Easing & Durations (from make_video.py) */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-hover-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-normal: 360ms;
+  --dur-wipe: 700ms;
+  --dur-modal: 360ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Flat Solid-Color Angled Sweep Hover (Zero blur, zero gradients) */
+.flat-wipe {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.flat-wipe::before {
+  content: '';
+  position: absolute;
+  inset: -2px -18%;
+  z-index: -1;
+  background-color: var(--wipe-bg, var(--accent-blue));
+  transform: translate3d(-108%, 0, 0) skewX(-12deg);
+  transition: transform var(--dur-wipe) var(--ease-hover-out);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.flat-wipe:hover:not(:disabled)::before,
+.flat-wipe:focus-visible:not(:disabled)::before {
+  transform: translate3d(0, 0, 0) skewX(-12deg);
+}
+
+/* Masked Slide-Up Text Reveal (matching make_video.py Ctx.reveal) */
+@keyframes revealSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.reveal-line {
+  display: inline-block;
+  animation: revealSlideUp 620ms var(--ease-expo) both;
+  animation-delay: var(--reveal-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-line {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
